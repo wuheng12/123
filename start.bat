@@ -14,6 +14,17 @@ echo   数据库: SQLite    缓存: fakeredis  (无需 Docker)
 echo ================================================
 echo.
 
+REM 检查项目文件是否完整（start.bat 必须与整个项目放在同一目录）
+if not exist "%ROOT%\requirements.txt" (
+    echo.
+    echo [错误] 未找到 requirements.txt，说明项目文件不完整。
+    echo        请把 start.bat 与整个项目放在同一目录（requirements.txt、src、app 等），
+    echo        再从该目录双击 start.bat。不要把 start.bat 单独复制出来运行。
+    echo.
+    pause
+    exit /b 1
+)
+
 REM ==================== 1. Python 环境 ====================
 echo [1/5] 检查 Python 环境 ...
 set "SYS_PY="
@@ -63,7 +74,7 @@ echo [2/5] 检查后端依赖 ...
 "%PY%" -c "import fastapi, uvicorn, aiosqlite, fakeredis, alembic, sqlalchemy" >nul 2>&1
 if errorlevel 1 (
     echo       正在安装后端依赖，首次运行可能需要几分钟 ...
-    "%PY%" -m pip install -r requirements.txt
+    "%PY%" -m pip install -r "%ROOT%\requirements.txt"
     if errorlevel 1 (
         echo.
         echo [错误] 依赖安装失败。可尝试切换国内镜像源后重试：
@@ -77,7 +88,7 @@ echo       依赖检查通过
 
 REM ==================== 3. 数据库 ====================
 echo [3/5] 准备数据库 ...
-"%PY%" bootstrap_db.py
+"%PY%" "%ROOT%\bootstrap_db.py"
 if errorlevel 1 (
     echo.
     echo [错误] 数据库初始化失败，请查看上方日志。
@@ -123,7 +134,7 @@ if "!BUSY!"=="1" (
 
 echo.
 echo       等待服务就绪 ...
-"%PY%" wait_ready.py 120
+"%PY%" "%ROOT%\wait_ready.py" 120
 set "READY=!ERRORLEVEL!"
 
 echo.
