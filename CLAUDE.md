@@ -52,6 +52,24 @@
 
 提交为单行中文摘要（如 "知识库文件上传完成"、"rbac 模块基础功能完成"）。分支命名 `Feat_xxx`；PR 流程：Fork → 功能分支 → 提交 → 创建 PR。
 
+### 产物审核、提交与推送流程（命令：`rongchuang-review-commit-push`）
+
+本项目每次生成的产物在交付前都必须经过以下流程。当用户发送 `rongchuang-review-commit-push`（可附带 commit 消息）时，按顺序执行三步，无需用户逐步确认：
+
+1. **双智能体并行审核**：先确定本次任务生成的全部产物，然后**并行**启动两个自定义子智能体（`ai-review-agent`、`my-review-agent`，定义见 `.claude/agents/ai-review-agent.md`、`.claude/agents/my-review-agent.md`）审查：
+   - **AI-Review-Agent**（子智能体类型 `ai-review-agent`，"你帮我审查一遍"）：作为独立审查者全面审查产物——正确性、完整性、与需求和代码现状的一致性、可执行性/可复现性，输出问题清单和结论（通过 / 需修改）。
+   - **My-Review-Agent**（子智能体类型 `my-review-agent`，"我自己审查一遍"）：站在用户/业务方视角验收审查——是否满足用户需求、默认决定与待确认项是否合理、有无遗漏或风险，输出问题清单和结论（通过 / 需修改）。
+   - 汇总两方意见：有必须修改项则先修改并重新送审，直到两个智能体都给出通过结论后才能进入下一步。
+2. **提交到本地 git 仓库**：commit message 由用户指定（用户随命令给出则使用该消息，未给出则先询问用户，不得自行编造）。用路径限定方式只提交本次产物的文件，不夹带工作区其他无关改动：
+   `git add -- <产物路径...> && git commit -m "<用户指定的消息>" -- <产物路径...>`
+3. **推送到远程 GitHub 仓库**：推送到 `git@github.com:wuheng12/123.git` 的 `master` 分支（SSH key 已配置在 `~/.ssh/id_ed25519` 并已添加到 GitHub 账号 `wuheng12`）。本机 22 端口被拦截，走 GitHub 443 端口（`ssh.github.com`）；Lucky 自带 Git 缺少 remote-https/sh 且 SSH push 会段错误，使用 `D:/python315/Git` 的 Git 和 sh shim 推送：
+   ```bash
+   SHIM=/c/Users/19167/.local/sh-shim
+   PATH="$SHIM:/d/python315/Git/usr/bin:/d/python315/Git/ucrt64/bin:$PATH" \
+   GIT_SSH_COMMAND="D:/python315/Git/usr/bin/ssh.exe -p 443 -o StrictHostKeyChecking=accept-new -o BatchMode=yes" \
+   "D:/python315/Git/cmd/git.exe" push ssh.github.com:wuheng12/123.git master:master
+   ```
+   若推送被拒（远程有本地没有的提交），先 fetch 并在不 force push 的前提下合并远程历史再推送；推送后确认远程 `master` 指向本地 `HEAD`。
 ### 环境与配置
 
 - 复制 `.env.example` → `.env`；设置经 `BaseSettings` 加载，`core/config.py:get_settings()` 为 `lru_cache` 单例
