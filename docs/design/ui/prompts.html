@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt 管理 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="prompts">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">Prompt 管理</h1>
+            <p class="page-sub">集中维护提示词模板、变量与版本，让每一次调用都可追溯。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" data-demo="导入 Prompt 模板">导入模板</button>
+            <button class="btn btn-primary" type="button" data-demo="打开「新建 Prompt」表单">新建 Prompt</button>
+          </div>
+        </header>
+
+        <div class="mb-14 toolbar">
+          <span class="input-wrap toolbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="prompt-search" type="search" placeholder="搜索 Prompt 名称、描述或标签…" aria-label="搜索 Prompt">
+          </span>
+          <div class="chips" id="prompt-cat-chips" role="group" aria-label="按分类筛选"></div>
+        </div>
+
+        <section class="prompt-layout">
+          <div class="panel prompt-list" id="prompt-list" aria-label="Prompt 列表"></div>
+          <article class="panel prompt-detail" id="prompt-detail" aria-label="Prompt 详情"></article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

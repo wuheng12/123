@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色管理 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="roles">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">角色管理</h1>
+            <p class="page-sub">把权限打包成角色，再把角色分配给用户 —— 平台授权的基本单元。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" type="button" data-demo="打开「新建角色」表单">新建角色</button>
+          </div>
+        </header>
+
+        <section class="role-layout">
+          <div class="panel role-list" id="role-list" aria-label="角色列表"></div>
+          <article class="panel" id="role-detail" aria-label="角色权限详情"></article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

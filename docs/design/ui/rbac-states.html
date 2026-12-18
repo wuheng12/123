@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RBAC 权限状态 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="rbac-states">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">RBAC 权限状态</h1>
+            <p class="page-sub">权限匹配规则与界面状态演示：切换身份，查看菜单、按钮与无权限页的变化。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="permissions.html">查看权限清单</a>
+            <a class="btn btn-primary" href="roles.html">去分配权限</a>
+          </div>
+        </header>
+
+        <section class="panel rbac-role-bar">
+          <div>
+            <div class="section-label">当前演示身份</div>
+            <p id="rbac-note">正在加载身份说明…</p>
+          </div>
+          <div class="tabs" id="rbac-role-tabs" role="tablist" aria-label="切换演示身份"></div>
+        </section>
+
+        <section class="rbac-layout">
+          <div class="rbac-col">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">侧边栏可见性</h2>
+                  <p class="panel-sub">无权限的菜单项不显示</p>
+                </div>
+                <span class="panel-meta">表 1 · 菜单权限映射</span>
+              </div>
+              <div class="rbac-nav-preview" id="rbac-nav-preview"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">操作按钮状态</h2>
+                  <p class="panel-sub">无权限时隐藏（删除类必须隐藏）</p>
+                </div>
+                <span class="panel-meta">表 3 · 按钮权限映射</span>
+              </div>
+              <div class="rbac-btn-demo" id="rbac-buttons"></div>
+            </article>
+          </div>
+
+          <div class="rbac-col">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">无权限页预览</h2>
+                  <p class="panel-sub">直访无权限路由时在内容区展示，不跳登录页</p>
+                </div>
+                <span class="panel-meta">FR-FE-04</span>
+              </div>
+              <div class="denied-page">
+                <div class="denied-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <h3 id="denied-title">无权限访问此页面</h3>
+                <p><span id="denied-desc">你缺少所需权限，请联系管理员为当前角色分配：</span> <span class="mono-chip" id="denied-perm">agent:list</span></p>
+                <a class="btn btn-soft btn-sm" href="dashboard.html">返回工作台</a>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">403 响应提示</h2>
+                  <p class="panel-sub">保留登录态，仅提示无权限执行此操作</p>
+                </div>
+                <span class="panel-meta">FR-FE-06</span>
+              </div>
+              <div class="toast-preview" role="status">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17.2v.3"/></svg>
+                <span>无权限执行此操作</span>
+              </div>
+              <div class="section-label rule-title">权限匹配顺序</div>
+              <ol class="rule-list">
+                <li><span class="rule-step">1</span><span><code>is_superuser = true</code> → 直接放行</span></li>
+                <li><span class="rule-step">2</span><span>有效权限包含通配 <code>*</code> → 放行（预留）</span></li>
+                <li><span class="rule-step">3</span><span>有效权限包含完全相同的编码 → 放行</span></li>
+                <li><span class="rule-step">4</span><span>有效权限包含 <code>模块:*</code> → 放行</span></li>
+                <li><span class="rule-step">5</span><span>其余情况 → 返回业务码 <code>403</code></span></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

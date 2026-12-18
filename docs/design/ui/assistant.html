@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能助手 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="assistant">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">智能助手</h1>
+            <p class="page-sub">平台内的对话助手：解答使用问题、检索知识库、基于已配置模型生成内容。</p>
+          </div>
+          <div class="page-actions">
+            <span class="status-soft warn">后续迭代规划 · 本期仅作原型构想</span>
+            <button class="btn btn-ghost" type="button" data-demo="打开助手设置">助手设置</button>
+          </div>
+        </header>
+
+        <section class="assistant-layout">
+          <aside class="panel chat-side" aria-label="会话历史">
+            <div class="chat-side-head">
+              <div class="section-label">会话历史</div>
+              <button class="btn btn-sm btn-soft" type="button" data-demo="新建会话">新建</button>
+            </div>
+            <div id="chat-sessions"></div>
+          </aside>
+
+          <section class="panel chat-main" aria-label="对话窗口">
+            <div class="chat-head">
+              <h2>对话</h2>
+              <div class="chips">
+                <span class="chip active">模型 · GPT-4o</span>
+                <span class="chip active">知识库 · 产品帮助中心</span>
+              </div>
+            </div>
+            <div class="chat-scroll" id="chat-scroll" aria-live="polite"></div>
+            <div class="chat-suggest" id="chat-suggest" aria-label="推荐问题"></div>
+            <div class="chat-composer">
+              <textarea id="chat-input" rows="2" placeholder="输入你的问题，Enter 发送，Shift + Enter 换行…" aria-label="输入消息"></textarea>
+              <button class="btn btn-primary" id="chat-send" type="button">发送</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

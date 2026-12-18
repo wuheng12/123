@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="login" class="auth-body">
+  <main class="login-shell">
+    <section class="login-visual" aria-label="品牌介绍">
+      <span class="login-orbit a" aria-hidden="true"></span>
+      <span class="login-orbit b" aria-hidden="true"></span>
+      <span class="login-orbit c" aria-hidden="true"></span>
+
+      <a class="login-brand" href="login.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 21c0-6.2 5-11.2 11-11.2S27 14.8 27 21" stroke="#bfeaff" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10 24h12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".92"/>
+            <circle cx="16" cy="9.4" r="2" fill="#bff0ff"/>
+          </svg>
+        </span>
+        <span>
+          <strong>辰光 Agent</strong>
+          <small>CHENGUANG PLATFORM</small>
+        </span>
+      </a>
+
+      <div class="login-hero">
+        <p class="login-kicker">企业级 AI Agent 管理平台</p>
+        <h1>让智能体在<br>生产环境里稳定发光。</h1>
+        <p class="login-lead">在一个工作台里管理 Agent、模型、Prompt、知识库与工具，用细粒度 RBAC 把每一项权限交给对的人。</p>
+        <ul class="login-points">
+          <li><strong>11</strong><span>业务模块</span></li>
+          <li><strong>76</strong><span>API 接口</span></li>
+          <li><strong>48</strong><span>权限编码</span></li>
+        </ul>
+      </div>
+
+      <footer class="login-visual-foot">辰光 Agent Platform · PRD V3.0 原型</footer>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <h2>登录辰光 Agent</h2>
+        <p class="login-card-sub">欢迎回来，请使用平台账号继续。</p>
+
+        <form id="login-form" novalidate>
+          <label class="field">
+            <span class="field-label">用户名</span>
+            <span class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg>
+              <input id="login-username" name="username" type="text" value="admin" autocomplete="username" placeholder="请输入用户名" aria-label="用户名">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">密码</span>
+            <span class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/></svg>
+              <input id="login-password" name="password" type="password" value="123456" autocomplete="current-password" placeholder="请输入密码" aria-label="密码">
+            </span>
+          </label>
+
+          <div class="field">
+            <span class="field-label">验证码</span>
+            <div class="captcha-row">
+              <span class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+                <input id="login-captcha" name="captcha" type="text" maxlength="4" autocomplete="off" placeholder="4 位验证码（演示：8F4K）" aria-label="验证码">
+              </span>
+              <button class="captcha-box" id="captcha-box" type="button" aria-label="点击刷新验证码" title="点击刷新验证码">
+                <canvas id="captcha-canvas" width="280" height="96"></canvas>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-options">
+            <label class="check"><input type="checkbox" checked><span>记住登录状态</span></label>
+            <span class="login-hint">admin / 123456</span>
+          </div>
+
+          <p class="form-error" id="login-error" role="alert"></p>
+
+          <button class="btn btn-primary btn-block" id="login-submit" type="submit">登录平台</button>
+        </form>
+
+        <p class="login-note">本地开发环境 · SQLite · fakeredis <a href="dashboard.html">跳过登录直接预览</a></p>
+      </div>
+      <footer class="login-foot">© 2026 辰光 Agent Platform</footer>
+    </section>
+  </main>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="knowledge">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">知识库</h1>
+            <p class="page-sub">汇总文档、分段与向量索引，为 Agent 提供可引用的企业知识。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" data-demo="打开检索测试">检索测试</button>
+            <button class="btn btn-primary" type="button" data-demo="打开「新建知识库」表单">新建知识库</button>
+          </div>
+        </header>
+
+        <section class="telemetry" id="knowledge-metrics" aria-label="知识库概览"></section>
+
+        <section class="kb-grid" id="kb-grid" aria-label="知识库列表"></section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">最近文档</h2>
+              <p class="panel-sub">最近上传与更新的文档处理状态</p>
+            </div>
+            <span class="panel-meta">共 150 篇文档</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-hover table-compact">
+              <thead>
+                <tr>
+                  <th>文档名称</th>
+                  <th>所属知识库</th>
+                  <th>分段数</th>
+                  <th>处理状态</th>
+                  <th>更新时间</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="documents-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

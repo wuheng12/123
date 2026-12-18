@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型供应商 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="providers">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">模型供应商</h1>
+            <p class="page-sub">配置模型服务的接入地址与密钥，并测试连通性。</p>
+          </div>
+          <div class="page-actions">
+            <nav class="tab-links" aria-label="模型管理子页面">
+              <a class="tab" href="models.html">模型列表</a>
+              <a class="tab active" href="providers.html" aria-current="page">模型供应商</a>
+            </nav>
+            <button class="btn btn-primary" type="button" data-demo="打开「添加供应商」表单">添加供应商</button>
+          </div>
+        </header>
+
+        <section class="telemetry" id="provider-metrics" aria-label="供应商概览"></section>
+
+        <section class="provider-grid" id="provider-grid" aria-label="供应商列表"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

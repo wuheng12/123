@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据统计 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="analytics">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">数据统计</h1>
+            <p class="page-sub">用量、费用与效果评估，一屏看清平台运行效率。</p>
+          </div>
+          <div class="page-actions">
+            <div class="tabs tabs-sm" role="tablist" aria-label="统计范围">
+              <button class="tab" type="button" data-demo="切换到「近 7 天」">近 7 天</button>
+              <button class="tab active" type="button" data-demo="切换到「近 30 天」" aria-selected="true">近 30 天</button>
+              <button class="tab" type="button" data-demo="切换到「本季度」">本季度</button>
+            </div>
+            <button class="btn btn-ghost" type="button" data-demo="导出统计报表">导出报表</button>
+          </div>
+        </header>
+
+        <div class="analytics-toolbar">
+          <div class="tabs" role="tablist" aria-label="统计维度">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-analytics-tab="usage">用量统计</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-analytics-tab="cost">费用分析</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-analytics-tab="evaluation">效果评估</button>
+          </div>
+          <span class="panel-meta">汇总口径近 30 天 · 趋势展示 2026-12-05 至 2026-12-18（14 天）</span>
+        </div>
+
+        <section class="analytics-panel active" id="analytics-panel-usage" role="tabpanel">
+          <section class="telemetry" id="analytics-metrics" aria-label="用量指标"></section>
+
+          <section class="analytics-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">调用量趋势</h2>
+                  <p class="panel-sub">按天聚合 · 单位：千次</p>
+                </div>
+                <div class="legend">
+                  <span class="legend-item"><span class="legend-dot"></span>调用量</span>
+                  <span class="legend-item"><span class="legend-dot sky"></span>Token</span>
+                </div>
+              </div>
+              <div class="chart-canvas chart-sm" id="analytics-trend" aria-label="调用量趋势图"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">模型调用量</h2>
+                <span class="panel-meta">Top 5</span>
+              </div>
+              <div class="model-bars" id="analytics-model-bars"></div>
+            </article>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Agent 维度</h2>
+              <span class="panel-meta">按调用次数排序</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>调用次数</th>
+                    <th>Token</th>
+                    <th>费用</th>
+                    <th>成功率</th>
+                    <th>平均延迟</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-agents-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="analytics-panel" id="analytics-panel-cost" role="tabpanel">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">费用分析</h2>
+                <p class="panel-sub">按月费用构成与预算使用情况</p>
+              </div>
+              <span class="status-soft emerald">预算使用 64%</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead>
+                  <tr><th>费用项</th><th>本月金额</th><th>上月金额</th><th>环比</th><th>占比</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>GPT-4o 系列</td><td class="num">¥6,420.80</td><td class="num">¥5,980.20</td><td class="delta up">▲ 7.4%</td><td class="num">48%</td></tr>
+                  <tr><td>Claude 3.5 系列</td><td class="num">¥3,180.40</td><td class="num">¥3,420.60</td><td class="delta down">▼ 7.0%</td><td class="num">24%</td></tr>
+                  <tr><td>DeepSeek 系列</td><td class="num">¥1,860.20</td><td class="num">¥1,420.10</td><td class="delta up">▲ 31.0%</td><td class="num">14%</td></tr>
+                  <tr><td>其他模型</td><td class="num">¥1,920.00</td><td class="num">¥1,880.00</td><td class="delta flat">— 2.1%</td><td class="num">14%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="analytics-panel" id="analytics-panel-evaluation" role="tabpanel">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">效果评估</h2>
+                <p class="panel-sub">满意度、解决率与人工转接率</p>
+              </div>
+              <span class="status-soft blue">样本量 3,284</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead>
+                  <tr><th>Agent</th><th>满意度</th><th>一次解决率</th><th>人工转接率</th><th>趋势</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>智能客服助手</td><td class="num">96.8%</td><td class="num">91.2%</td><td class="num">4.6%</td><td><span class="tag emerald">上升</span></td></tr>
+                  <tr><td>知识库问答</td><td class="num">95.4%</td><td class="num">88.7%</td><td class="num">6.1%</td><td><span class="tag emerald">上升</span></td></tr>
+                  <tr><td>营销文案生成器</td><td class="num">98.1%</td><td class="num">94.0%</td><td class="num">2.2%</td><td><span class="tag blue">平稳</span></td></tr>
+                  <tr><td>数据分析 Copilot</td><td class="num">94.6%</td><td class="num">86.3%</td><td class="num">7.8%</td><td><span class="tag amber">下降</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

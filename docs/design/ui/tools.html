@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工具管理 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="tools">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">工具管理</h1>
+            <p class="page-sub">注册与管理 Agent 可调用的内置工具、HTTP API 与自定义函数。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" data-demo="导入工具定义">导入定义</button>
+            <button class="btn btn-primary" type="button" data-demo="打开「注册工具」表单">注册工具</button>
+          </div>
+        </header>
+
+        <section class="telemetry" id="tool-metrics" aria-label="工具概览"></section>
+
+        <section class="panel">
+          <div class="panel-tools">
+            <div class="toolbar">
+              <span class="input-wrap toolbar-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                <input id="tool-search" type="search" placeholder="搜索工具名称或描述…" aria-label="搜索工具">
+              </span>
+            </div>
+            <div class="chips" id="tool-type-chips" role="group" aria-label="按类型筛选"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>工具</th>
+                  <th>类型</th>
+                  <th>状态</th>
+                  <th>近 7 天调用</th>
+                  <th>成功率</th>
+                  <th>平均延迟</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="tools-tbody"></tbody>
+            </table>
+          </div>
+          <div id="tools-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

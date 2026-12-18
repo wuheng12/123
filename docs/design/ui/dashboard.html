@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工作台 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">工作台</h1>
+            <p class="page-sub">2026 年 12 月 18 日 · 实时掌握 Agent 运行态势与资源消耗。</p>
+          </div>
+          <div class="page-actions">
+            <div class="tabs tabs-sm" role="tablist" aria-label="时间范围">
+              <button class="tab" type="button" data-demo="切换到「今日」视图">今日</button>
+              <button class="tab active" type="button" data-demo="切换到「近 7 天」视图" aria-selected="true">近 7 天</button>
+              <button class="tab" type="button" data-demo="切换到「近 30 天」视图">近 30 天</button>
+            </div>
+            <button class="btn btn-ghost" type="button" data-demo="已刷新工作台数据">刷新数据</button>
+            <a class="btn btn-primary" href="agents.html">新建 Agent</a>
+          </div>
+        </header>
+
+        <section class="telemetry" id="dashboard-metrics" aria-label="核心指标"></section>
+
+        <section class="dash-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">调用量趋势</h2>
+                <p class="panel-sub">按小时聚合 · 调用量单位：千次</p>
+              </div>
+              <div class="legend">
+                <span class="legend-item"><span class="legend-dot"></span>调用量</span>
+                <span class="legend-item"><span class="legend-dot sky"></span>Token（万）</span>
+              </div>
+            </div>
+            <div class="chart-canvas" id="dashboard-trend" aria-label="调用量趋势图"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">模型调用分布</h2>
+              <span class="panel-meta">近 7 天</span>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut-canvas" id="model-donut" aria-label="模型调用占比"></div>
+              <ul class="donut-legend" id="model-donut-legend"></ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="dash-bottom">
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Agent 调用排行</h2>
+              <a class="panel-link" href="agents.html">全部 Agent</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>近 7 天调用</th>
+                    <th>状态</th>
+                    <th>成功率</th>
+                    <th>平均延迟</th>
+                    <th class="is-right">趋势</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-agents"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">告警与动态</h2>
+              <span class="status-soft warn">2 条待处理</span>
+            </div>
+            <ul class="alert-list" id="dashboard-alerts"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

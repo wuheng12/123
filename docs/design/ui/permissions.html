@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>权限管理 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="permissions">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">权限管理</h1>
+            <p class="page-sub">统一维护「模块:动作」权限编码与模块通配编码，共 48 条。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" data-demo="打开权限一致性检查">一致性检查</button>
+            <button class="btn btn-primary" type="button" data-demo="打开「新建权限」表单">新建权限</button>
+          </div>
+        </header>
+
+        <section class="telemetry" id="perm-metrics" aria-label="权限概览"></section>
+
+        <section class="panel">
+          <div class="panel-tools">
+            <div class="toolbar">
+              <span class="input-wrap toolbar-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                <input id="perm-search" type="search" placeholder="搜索权限编码或名称…" aria-label="搜索权限">
+              </span>
+            </div>
+            <div class="chips" id="perm-module-chips" role="group" aria-label="按模块筛选"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>模块</th>
+                  <th>权限编码</th>
+                  <th>名称</th>
+                  <th>说明</th>
+                  <th>类型</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="permissions-tbody"></tbody>
+            </table>
+          </div>
+          <div id="permissions-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

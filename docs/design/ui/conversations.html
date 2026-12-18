@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话日志 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="conversations">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">对话日志</h1>
+            <p class="page-sub">追踪每一次 Agent 对话的轮次、Token 消耗与用户反馈。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" data-demo="导出对话日志">导出日志</button>
+            <button class="btn btn-ghost" type="button" data-demo="已刷新对话日志">刷新</button>
+          </div>
+        </header>
+
+        <section class="telemetry" id="conv-metrics" aria-label="对话概览"></section>
+
+        <section class="panel">
+          <div class="panel-tools">
+            <div class="toolbar">
+              <span class="input-wrap toolbar-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                <input id="conv-search" type="search" placeholder="搜索会话 ID、Agent 或用户…" aria-label="搜索会话">
+              </span>
+              <select class="select" id="conv-agent-filter" aria-label="按 Agent 筛选"></select>
+            </div>
+            <div class="chips" id="conv-status-chips" role="group" aria-label="按状态筛选"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-hover table-compact">
+              <thead>
+                <tr>
+                  <th>会话 ID</th>
+                  <th>Agent</th>
+                  <th>用户</th>
+                  <th>轮次</th>
+                  <th>Token</th>
+                  <th>费用</th>
+                  <th>耗时</th>
+                  <th>状态</th>
+                  <th>满意度</th>
+                  <th>时间</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="conversations-tbody"></tbody>
+            </table>
+          </div>
+          <div id="conversations-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

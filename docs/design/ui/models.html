@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型管理 · 辰光 Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="models">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" data-shell="sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">模型管理</h1>
+            <p class="page-sub">管理平台可调用的 LLM 模型与接入参数。</p>
+          </div>
+          <div class="page-actions">
+            <nav class="tab-links" aria-label="模型管理子页面">
+              <a class="tab active" href="models.html" aria-current="page">模型列表</a>
+              <a class="tab" href="providers.html">模型供应商</a>
+            </nav>
+            <button class="btn btn-primary" type="button" data-demo="打开「添加模型」表单">添加模型</button>
+          </div>
+        </header>
+
+        <section class="telemetry" id="model-metrics" aria-label="模型概览"></section>
+
+        <section class="panel">
+          <div class="panel-tools">
+            <div class="toolbar">
+              <span class="input-wrap toolbar-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                <input id="model-search" type="search" placeholder="搜索模型名称、标识或供应商…" aria-label="搜索模型">
+              </span>
+              <select class="select" id="model-provider-filter" aria-label="按供应商筛选"></select>
+            </div>
+            <div class="chips" id="model-status-chips" role="group" aria-label="按状态筛选"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>供应商</th>
+                  <th>能力</th>
+                  <th>上下文</th>
+                  <th>状态</th>
+                  <th>价格（输入 / 输出）</th>
+                  <th>近 7 天调用</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="models-tbody"></tbody>
+            </table>
+          </div>
+          <div id="models-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
