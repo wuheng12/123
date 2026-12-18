@@ -67,7 +67,7 @@
    SHIM=/c/Users/19167/.local/sh-shim
    PATH="$SHIM:/d/python315/Git/usr/bin:/d/python315/Git/ucrt64/bin:$PATH" \
    GIT_SSH_COMMAND="D:/python315/Git/usr/bin/ssh.exe -p 443 -o StrictHostKeyChecking=accept-new -o BatchMode=yes" \
-   "D:/python315/Git/cmd/git.exe" push ssh.github.com:wuheng12/123.git master:master
+   "D:/python315/Git/cmd/git.exe" push git@ssh.github.com:wuheng12/123.git master:master
    ```
    若推送被拒（远程有本地没有的提交），先 fetch 并在不 force push 的前提下合并远程历史再推送；推送后确认远程 `master` 指向本地 `HEAD`。
 ### 环境与配置
